@@ -1,0 +1,1529 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>PEDAL ROVE — Move More. Scroll Less. | Kalyan–Dombivli</title>
+
+  <!-- Google Fonts: Syne (Kinetic Display), Inter (Body), JetBrains Mono (Telemetry/Labels) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            void: '#06070A',
+            cyanGlow: '#00E5FF',
+            sunset: '#FF6B2B',
+            mist: '#F3F4F6',
+            slateMuted: '#94A3B8',
+          },
+          fontFamily: {
+            display: ['Syne', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- GSAP + ScrollTrigger via CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- Lenis Smooth Scroll via CDN -->
+  <script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
+
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* ==========================================================================
+       MOBILE-FIRST BASE, AMBIENT MESH & TEXTURES
+       ========================================================================== */
+    :root {
+      --void: #06070A;
+      --cyan: #00E5FF;
+      --sunset: #FF6B2B;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      overflow-x: hidden;
+      background-color: var(--void);
+    }
+
+    body {
+      background-color: var(--void);
+      color: #F3F4F6;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      /* Prevent mobile floating bottom CTA bar from overlapping footer */
+      padding-bottom: 5.5rem;
+    }
+
+    @media (min-width: 768px) {
+      body {
+        padding-bottom: 0;
+      }
+    }
+
+    /* Fluid clamp() Display & Section Typography */
+    .hero-title {
+      font-size: clamp(2.55rem, 10.5vw, 5.4rem);
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+    }
+
+    .section-title {
+      font-size: clamp(1.85rem, 6vw, 3.2rem);
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+    }
+
+    /* Subtle carbon-fiber micro-grid */
+    .carbon-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.22;
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 0),
+        radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0);
+      background-size: 16px 16px;
+      background-position: 0 0, 8px 8px;
+    }
+
+    /* Slowly drifting electric cyan & sunset-orange ambient mesh gradients */
+    .ambient-mesh {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .mesh-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(115px);
+      opacity: 0.22;
+      will-change: transform;
+      animation: driftOrb 24s ease-in-out infinite alternate;
+    }
+
+    .mesh-orb-cyan {
+      width: 68vw;
+      height: 68vw;
+      max-width: 640px;
+      max-height: 640px;
+      top: -18vw;
+      left: -18vw;
+      background: radial-gradient(circle, rgba(0, 229, 255, 0.55) 0%, rgba(6, 7, 10, 0) 70%);
+    }
+
+    .mesh-orb-orange {
+      width: 72vw;
+      height: 72vw;
+      max-width: 680px;
+      max-height: 680px;
+      bottom: -20vw;
+      right: -18vw;
+      background: radial-gradient(circle, rgba(255, 107, 43, 0.48) 0%, rgba(6, 7, 10, 0) 70%);
+      animation-delay: -10s;
+      animation-duration: 28s;
+    }
+
+    @keyframes driftOrb {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(4vw, -3vw, 0) scale(1.06); }
+      100% { transform: translate3d(-3vw, 3vw, 0) scale(0.96); }
+    }
+
+    /* Subtle noise grain overlay */
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* ==========================================================================
+       APPLE-INSPIRED LIQUID GLASSMORPHISM
+       ========================================================================== */
+    .liquid-glass {
+      position: relative;
+      background: rgba(255, 255, 255, 0.035);
+      backdrop-filter: blur(22px) saturate(170%);
+      -webkit-backdrop-filter: blur(22px) saturate(170%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.28),
+        inset 0 -1px 1px rgba(0, 0, 0, 0.35),
+        0 18px 44px -18px rgba(0, 0, 0, 0.85);
+    }
+
+    .liquid-glass-strong {
+      background: linear-gradient(
+        150deg,
+        rgba(15, 19, 28, 0.88) 0%,
+        rgba(7, 9, 14, 0.95) 100%
+      );
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.28),
+        0 24px 60px -16px rgba(0, 0, 0, 0.92);
+    }
+
+    #main-nav.scrolled {
+      background: rgba(8, 10, 15, 0.86);
+      border-color: rgba(255, 255, 255, 0.16);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.28),
+        0 14px 36px -12px rgba(0, 0, 0, 0.88);
+    }
+
+    /* ==========================================================================
+       RIGHT-TO-LEFT INFINITE MOTIVATION MARQUEE
+       ========================================================================== */
+    .marquee-wrap {
+      overflow: hidden;
+      display: flex;
+      user-select: none;
+      mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+    }
+
+    .marquee-track {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      min-width: 100%;
+      will-change: transform;
+      animation: marqueeRTL 34s linear infinite;
+    }
+
+    .marquee-track-slow {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      min-width: 100%;
+      will-change: transform;
+      animation: marqueeRTL 44s linear infinite;
+    }
+
+    .marquee-wrap:hover .marquee-track,
+    .marquee-wrap:hover .marquee-track-slow {
+      animation-play-state: paused;
+    }
+
+    .marquee-outline {
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(255, 255, 255, 0.35);
+    }
+
+    @keyframes marqueeRTL {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ==========================================================================
+       DUAL-LAYER FOUNDER'S VISION REVEAL EFFECT
+       ========================================================================== */
+    .reveal-stage {
+      --rx: 72%;
+      --ry: 48%;
+      --rr: 190px;
+      position: relative;
+      overflow: hidden;
+      background-color: #06070A;
+      touch-action: pan-y;
+    }
+
+    /* Base ghost bike silhouette peeking faintly underneath */
+    .reveal-ghost-img {
+      filter: grayscale(100%) contrast(125%) brightness(0.16);
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    /* Masked vivid premium bicycle revealed inside the spotlight */
+    .reveal-active-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      -webkit-mask-image: radial-gradient(circle var(--rr) at var(--rx) var(--ry), rgba(0,0,0,1) 0%, rgba(0,0,0,0.88) 45%, rgba(0,0,0,0) 100%);
+      mask-image: radial-gradient(circle var(--rr) at var(--rx) var(--ry), rgba(0,0,0,1) 0%, rgba(0,0,0,0.88) 45%, rgba(0,0,0,0) 100%);
+      transition: opacity 0.3s ease;
+    }
+
+    /* Glowing cyan/orange rim ring following the spotlight center */
+    .reveal-ring {
+      position: absolute;
+      left: var(--rx);
+      top: var(--ry);
+      width: calc(var(--rr) * 1.45);
+      height: calc(var(--rr) * 1.45);
+      transform: translate(-50%, -50%);
+      border-radius: 9999px;
+      border: 1px solid rgba(0, 229, 255, 0.38);
+      box-shadow:
+        0 0 38px rgba(0, 229, 255, 0.22),
+        inset 0 0 28px rgba(255, 107, 43, 0.16);
+      pointer-events: none;
+      opacity: 0.8;
+    }
+
+    /* ==========================================================================
+       TAP-FRIENDLY BIKE HOTSPOTS (MIN 46PX TOUCH TARGET)
+       ========================================================================== */
+    .hotspot-btn {
+      position: absolute;
+      width: 46px;
+      height: 46px;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: translate(-50%, -50%);
+      cursor: pointer;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+    }
+
+    .hotspot-btn::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(0, 229, 255, 0.75);
+      animation: hotspotPulse 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      pointer-events: none;
+    }
+
+    .hotspot-btn.active {
+      background: linear-gradient(135deg, #00E5FF, #FF6B2B);
+      border-color: rgba(255, 255, 255, 0.85);
+      transform: translate(-50%, -50%) scale(1.12);
+      box-shadow: 0 0 24px rgba(0, 229, 255, 0.7);
+    }
+
+    @keyframes hotspotPulse {
+      0% { transform: scale(0.88); opacity: 0.95; }
+      75% { transform: scale(1.45); opacity: 0; }
+      100% { transform: scale(1.45); opacity: 0; }
+    }
+
+    /* Respect Reduced Motion Preferences */
+    @media (prefers-reduced-motion: reduce) {
+      .mesh-orb,
+      .marquee-track,
+      .marquee-track-slow,
+      .hotspot-btn::before {
+        animation: none !important;
+      }
+      * {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="selection:bg-cyanGlow/30 selection:text-white">
+
+  <!-- Ambient Carbon + Mesh + Grain Layers -->
+  <div class="carbon-bg" aria-hidden="true"></div>
+  <div class="ambient-mesh" aria-hidden="true">
+    <div class="mesh-orb mesh-orb-cyan"></div>
+    <div class="mesh-orb mesh-orb-orange"></div>
+  </div>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       1. MOBILE-FIRST LIQUID GLASS NAVBAR + SLIDE-DOWN DRAWER
+       ======================================================================== -->
+  <header class="fixed top-0 inset-x-0 z-50 px-3 sm:px-6 pt-3 sm:pt-4 pointer-events-none">
+    <nav id="main-nav" class="pointer-events-auto max-w-6xl mx-auto liquid-glass rounded-full px-3.5 sm:px-6 py-2.5 flex items-center justify-between transition-all duration-300">
+      <!-- Brand Wordmark -->
+      <a href="#top" class="flex items-center gap-2.5 min-h-[44px] pr-2 focus:outline-none">
+        <span class="w-8 h-8 rounded-full bg-white/5 border border-white/15 flex items-center justify-center shrink-0">
+          <svg class="w-4 h-4 text-cyanGlow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="9.5" />
+            <circle cx="12" cy="12" r="2.2" />
+            <line x1="12" y1="2.5" x2="12" y2="9.8" />
+            <line x1="12" y1="14.2" x2="12" y2="21.5" />
+            <line x1="3.8" y1="7.2" x2="10.1" y2="10.9" />
+            <line x1="13.9" y1="13.1" x2="20.2" y2="16.8" />
+          </svg>
+        </span>
+        <span class="font-display font-extrabold tracking-[0.18em] text-sm sm:text-[15px] text-white whitespace-nowrap">
+          PEDAL ROVE
+        </span>
+      </a>
+
+      <!-- Desktop Anchor Links -->
+      <div class="hidden md:flex items-center gap-7 text-xs font-mono tracking-[0.14em] uppercase text-slateMuted">
+        <a href="#vision" class="hover:text-white transition-colors py-2">Vision</a>
+        <a href="#schedule" class="hover:text-white transition-colors py-2">Schedule</a>
+        <a href="#safety" class="hover:text-white transition-colors py-2">Safety</a>
+        <a href="#campaign-2027" class="hover:text-white transition-colors py-2">2027</a>
+      </div>
+
+      <!-- Desktop CTA + Mobile Hamburger -->
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          data-open-join
+          class="hidden md:inline-flex items-center gap-2 min-h-[44px] rounded-full bg-gradient-to-r from-cyanGlow to-sunset text-void font-bold text-xs tracking-[0.1em] uppercase px-5 shadow-[0_0_24px_-4px_rgba(0,229,255,0.55)] hover:brightness-110 transition"
+        >
+          <span>Join the Ride</span>
+          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+        </button>
+
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          class="md:hidden w-11 h-11 rounded-full bg-white/5 border border-white/15 flex items-center justify-center text-white active:scale-95 transition"
+        >
+          <i id="menu-icon-open" data-lucide="menu" class="w-5 h-5"></i>
+          <i id="menu-icon-close" data-lucide="x" class="w-5 h-5 hidden"></i>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Smooth Mobile Slide-Down Drawer -->
+    <div id="mobile-drawer" class="pointer-events-auto md:hidden max-w-6xl mx-auto mt-2.5 liquid-glass-strong rounded-3xl p-4 hidden opacity-0 -translate-y-2 transition-all duration-300">
+      <div class="flex flex-col gap-1.5 text-sm font-mono tracking-[0.14em] uppercase text-slateMuted">
+        <a href="#vision" class="mobile-nav-link min-h-[48px] flex items-center justify-between px-4 rounded-2xl hover:bg-white/5 hover:text-white transition">
+          <span>Founder's Vision</span>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-cyanGlow"></i>
+        </a>
+        <a href="#schedule" class="mobile-nav-link min-h-[48px] flex items-center justify-between px-4 rounded-2xl hover:bg-white/5 hover:text-white transition">
+          <span>Ride Schedule</span>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-cyanGlow"></i>
+        </a>
+        <a href="#safety" class="mobile-nav-link min-h-[48px] flex items-center justify-between px-4 rounded-2xl hover:bg-white/5 hover:text-white transition">
+          <span>Safety &amp; Bikes</span>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-cyanGlow"></i>
+        </a>
+        <a href="#campaign-2027" class="mobile-nav-link min-h-[48px] flex items-center justify-between px-4 rounded-2xl hover:bg-white/5 hover:text-white transition">
+          <span>2027 Movement</span>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-cyanGlow"></i>
+        </a>
+        <button
+          type="button"
+          data-open-join
+          class="mt-2 w-full min-h-[48px] inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-cyanGlow to-sunset text-void font-bold text-xs tracking-[0.12em] uppercase px-5"
+        >
+          <span>Join the Ride</span>
+          <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="relative z-10">
+
+    <!-- ======================================================================
+         2. EDITORIAL HERO SECTION
+         ====================================================================== -->
+    <section id="hero" class="relative min-h-[96svh] flex flex-col justify-between pt-24 pb-10 px-4 sm:px-8 overflow-hidden">
+      <!-- Dark-graded night/road cycling photograph with parallax depth -->
+      <div class="absolute inset-0 z-0 overflow-hidden bg-gradient-to-br from-[#0B121D] via-[#06070A] to-[#170E09]">
+        <img
+          id="hero-parallax-img"
+          src="https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=1800&q=80"
+          alt="Cyclists riding together on the road"
+          class="w-full h-full object-cover object-center opacity-35 scale-105 will-change-transform"
+          onerror="this.style.display='none'"
+        />
+        <div class="absolute inset-0 bg-gradient-to-b from-[#06070A]/85 via-[#06070A]/68 to-[#06070A]"></div>
+      </div>
+
+      <div class="relative z-10 max-w-6xl w-full mx-auto my-auto py-8 sm:py-14">
+        <div class="max-w-3xl">
+          <!-- Location Pill -->
+          <div class="hero-reveal inline-flex items-center gap-2 px-3.5 py-2 rounded-full liquid-glass mb-5">
+            <span class="w-2 h-2 rounded-full bg-cyanGlow shadow-[0_0_10px_#00E5FF] animate-pulse shrink-0"></span>
+            <span class="font-mono text-[10px] sm:text-[11px] tracking-[0.16em] uppercase text-white/90">
+              Kalyan–Dombivli, Maharashtra
+            </span>
+          </div>
+
+          <!-- Kinetic Display Headline -->
+          <h1 class="hero-reveal hero-title font-display font-extrabold text-white mb-4">
+            MOVE MORE.<br />
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyanGlow via-white to-sunset">
+              SCROLL LESS.
+            </span>
+          </h1>
+
+          <p class="hero-reveal font-mono text-xs sm:text-sm tracking-[0.14em] uppercase text-cyanGlow mb-3">
+            Ride Together. Grow Together.
+          </p>
+          <p class="hero-reveal text-sm sm:text-lg text-slateMuted leading-relaxed max-w-xl mb-7 font-light">
+            Welcome to Kalyan–Dombivli's beginner-friendly social night-cycling community. No racing, no pressure, and nobody gets left behind—just show up and roll with us.
+          </p>
+
+          <!-- Action Buttons -->
+          <div class="hero-reveal flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 mb-8">
+            <button
+              type="button"
+              data-open-join
+              class="min-h-[50px] inline-flex items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-cyanGlow to-sunset text-void font-bold text-xs sm:text-sm tracking-[0.1em] uppercase px-7 shadow-[0_12px_30px_-8px_rgba(0,229,255,0.55)] active:scale-[0.98] transition"
+            >
+              <span>Join the Ride</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </button>
+
+            <a
+              href="#schedule"
+              class="min-h-[50px] inline-flex items-center justify-center gap-2.5 rounded-full liquid-glass hover:border-cyanGlow/50 text-white font-medium text-xs sm:text-sm tracking-[0.1em] uppercase px-7 active:scale-[0.98] transition"
+            >
+              <span>View Schedule</span>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-cyanGlow"></i>
+            </a>
+          </div>
+
+          <!-- Compact Telemetry-Style Real Planned Pills -->
+          <div class="hero-reveal flex flex-wrap gap-2.5">
+            <span class="liquid-glass rounded-full px-3.5 py-2 font-mono text-[11px] text-white/90 flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-cyanGlow"></span>
+              WEEKDAYS 9–11 PM
+            </span>
+            <span class="liquid-glass rounded-full px-3.5 py-2 font-mono text-[11px] text-white/90 flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-sunset"></span>
+              WEEKENDS 7–10 PM
+            </span>
+            <span class="liquid-glass rounded-full px-3.5 py-2 font-mono text-[11px] text-white/90 flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              KALYAN–DOMBIVLI
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. RIGHT-TO-LEFT INFINITE MOTIVATION MARQUEE
+         ====================================================================== -->
+    <section aria-label="Motivational marquee" class="relative py-5 border-y border-white/[0.08] bg-white/[0.015] backdrop-blur-md overflow-hidden">
+      <div class="marquee-wrap">
+        <div class="marquee-track flex items-center gap-8 pr-8 font-display font-extrabold text-xl sm:text-3xl tracking-[0.06em] uppercase whitespace-nowrap">
+          <span class="text-white">Move More. Scroll Less.</span>
+          <span class="w-2.5 h-2.5 rounded-full bg-cyanGlow shadow-[0_0_12px_#00E5FF]"></span>
+          <span class="marquee-outline">Ride Together. Grow Together.</span>
+          <span class="w-2.5 h-2.5 rounded-full bg-sunset shadow-[0_0_12px_#FF6B2B]"></span>
+          <span class="text-white">Nobody Gets Left Behind.</span>
+          <span class="w-2.5 h-2.5 rounded-full bg-cyanGlow shadow-[0_0_12px_#00E5FF]"></span>
+          <span class="marquee-outline">Show Up. Build The Habit.</span>
+          <span class="w-2.5 h-2.5 rounded-full bg-sunset shadow-[0_0_12px_#FF6B2B]"></span>
+          <span class="text-white">Your Screen Time Can Wait.</span>
+          <span class="w-2.5 h-2.5 rounded-full bg-cyanGlow shadow-[0_0_12px_#00E5FF]"></span>
+          <span class="marquee-outline">No Pressure. No Racing.</span>
+          <span class="w-2.5 h-2.5 rounded-full bg-sunset shadow-[0_0_12px_#FF6B2B]"></span>
+          <span class="text-white">2027: Make Movement A Habit.</span>
+          <span class="w-2.5 h-2.5 rounded-full bg-cyanGlow shadow-[0_0_12px_#00E5FF]"></span>
+          <span class="marquee-outline">Kalyan–Dombivli</span>
+          <span class="w-2.5 h-2.5 rounded-full bg-sunset shadow-[0_0_12px_#FF6B2B]"></span>
+
+          <!-- Seamless Duplicate for Infinite RTL Loop -->
+          <span class="text-white">Move More. Scroll Less.</span>
+          <span class="w-2.5 h-2.5 rounded-full bg-cyanGlow shadow-[0_0_12px_#00E5FF]"></span>
+          <span class="marquee-outline">Ride Together. Grow Together.</span>
+          <span class="w-2.5 h-2.5 rounded-full bg-sunset shadow-[0_0_12px_#FF6B2B]"></span>
+          <span class="text-white">Nobody Gets Left Behind.</span>
+          <span class="w-2.5 h-2.5 rounded-full bg-cyanGlow shadow-[0_0_12px_#00E5FF]"></span>
+          <span class="marquee-outline">Show Up. Build The Habit.</span>
+          <span class="w-2.5 h-2.5 rounded-full bg-sunset shadow-[0_0_12px_#FF6B2B]"></span>
+          <span class="text-white">Your Screen Time Can Wait.</span>
+          <span class="w-2.5 h-2.5 rounded-full bg-cyanGlow shadow-[0_0_12px_#00E5FF]"></span>
+          <span class="marquee-outline">No Pressure. No Racing.</span>
+          <span class="w-2.5 h-2.5 rounded-full bg-sunset shadow-[0_0_12px_#FF6B2B]"></span>
+          <span class="text-white">2027: Make Movement A Habit.</span>
+          <span class="w-2.5 h-2.5 rounded-full bg-cyanGlow shadow-[0_0_12px_#00E5FF]"></span>
+          <span class="marquee-outline">Kalyan–Dombivli</span>
+          <span class="w-2.5 h-2.5 rounded-full bg-sunset shadow-[0_0_12px_#FF6B2B]"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. FOUNDER'S VISION WITH DUAL-LAYER CYCLE REVEAL EFFECT
+         ====================================================================== -->
+    <section id="vision" class="relative py-16 sm:py-24 px-4 sm:px-8">
+      <div class="max-w-6xl mx-auto">
+        <div
+          id="founder-reveal-card"
+          class="reveal-stage reveal-up liquid-glass-strong rounded-[2rem] p-6 sm:p-10 lg:p-14 border border-white/15"
+        >
+          <!-- Layer 1 (Base Ghost Silhouette) -->
+          <img
+            src="https://images.unsplash.com/photo-1532298229144-0ec0c57515c7?auto=format&fit=crop&w=1800&q=85"
+            alt=""
+            aria-hidden="true"
+            class="reveal-ghost-img absolute inset-0 w-full h-full object-cover object-center"
+            onerror="this.style.display='none'"
+          />
+
+          <!-- Layer 2 (Spotlight-Revealed Premium Bicycle Layer) -->
+          <div class="reveal-active-layer" aria-hidden="true">
+            <img
+              src="https://images.unsplash.com/photo-1532298229144-0ec0c57515c7?auto=format&fit=crop&w=1800&q=85"
+              alt="Premium dark road bicycle revealed by spotlight"
+              class="w-full h-full object-cover object-center brightness-90 contrast-115 saturate-110"
+              onerror="this.style.display='none'"
+            />
+            <!-- Subtle cyan & sunset-orange rim tint over revealed bicycle -->
+            <div class="absolute inset-0 bg-gradient-to-tr from-cyanGlow/25 via-transparent to-sunset/25 mix-blend-screen"></div>
+          </div>
+
+          <!-- Glowing Spotlight Ring -->
+          <div class="reveal-ring" aria-hidden="true"></div>
+
+          <!-- Readability Lock Vignette behind the left text column -->
+          <div
+            class="absolute inset-0 pointer-events-none"
+            style="background: radial-gradient(ellipse 68% 85% at 24% 50%, rgba(6,7,10,0.92) 0%, rgba(6,7,10,0.72) 55%, rgba(6,7,10,0.28) 100%);"
+            aria-hidden="true"
+          ></div>
+
+          <!-- Card Content -->
+          <div class="relative z-10 max-w-2xl">
+            <div class="flex flex-wrap items-center gap-3 mb-5">
+              <span class="font-mono text-[11px] tracking-[0.2em] uppercase text-sunset">
+                FOUNDER'S VISION
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.06] border border-white/15 font-mono text-[10px] tracking-[0.14em] uppercase text-cyanGlow">
+                <span class="w-1.5 h-1.5 rounded-full bg-cyanGlow animate-pulse"></span>
+                <span class="hidden md:inline">Move Cursor to Reveal</span>
+                <span class="md:hidden">Scroll or Touch to Reveal</span>
+              </span>
+            </div>
+
+            <h2 class="section-title font-display font-bold text-white mb-6">
+              Show Up. Build the Habit.
+            </h2>
+
+            <blockquote class="text-base sm:text-xl text-white/95 font-light leading-relaxed mb-5">
+              “We started Pedal Rove in Kalyan–Dombivli with a simple idea: spend less time scrolling and more time showing up. You don't need an expensive bike or pro fitness—just a helmet, working brakes, and the willingness to start.”
+            </blockquote>
+
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyanGlow/10 border border-cyanGlow/30 font-mono text-xs text-cyanGlow mb-5">
+              <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+              <span>Core Promise: Nobody gets left behind.</span>
+            </div>
+
+            <p class="text-sm sm:text-base text-slateMuted font-light leading-relaxed mb-8">
+              Looking toward <strong class="text-white font-medium">2027 and beyond</strong>, the long-term vision is to nurture an approachable, consistent local cycling culture across Kalyan–Dombivli—where weeknight rides build steady habits, weekend rides and dine-outs spark real friendships, and beginners always feel at home.
+            </p>
+
+            <!-- Founder Identity Bar -->
+            <div class="pt-6 border-t border-white/12 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="flex items-center gap-3.5">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyanGlow/30 to-sunset/30 border border-white/25 flex items-center justify-center font-display font-extrabold text-xl text-white shrink-0">
+                  S
+                </div>
+                <div>
+                  <div class="font-display font-bold text-base text-white">Shivam</div>
+                  <div class="font-mono text-[11px] text-slateMuted">Founder, Pedal Rove &bull; Kalyan–Dombivli</div>
+                </div>
+              </div>
+
+              <a
+                href="https://www.instagram.com/possiblyshivv?lqvp=MTY0Mm0zN3h0azRyeA=="
+                target="_blank"
+                rel="noopener noreferrer"
+                class="min-h-[46px] inline-flex items-center justify-center gap-2 rounded-full bg-white/10 hover:bg-white/15 border border-white/20 text-white font-mono text-xs tracking-[0.08em] px-5 transition"
+              >
+                <i data-lucide="instagram" class="w-4 h-4 text-cyanGlow"></i>
+                <span>@possiblyshivv</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. INTERACTIVE RIDE SCHEDULE (TAP-FRIENDLY TABS)
+         ====================================================================== -->
+    <section id="schedule" class="relative py-16 sm:py-24 px-4 sm:px-8 border-t border-white/[0.07]">
+      <div class="max-w-5xl mx-auto">
+        <div class="mb-8 reveal-up">
+          <span class="font-mono text-[11px] tracking-[0.2em] uppercase text-cyanGlow block mb-2.5">
+            Ride Schedule
+          </span>
+          <h2 class="section-title font-display font-bold text-white mb-3">
+            Weeknights for Habit. Weekends for Hangouts.
+          </h2>
+          <p class="text-sm sm:text-base text-slateMuted font-light">
+            Switch tabs to view our planned weekday and weekend night-ride rhythm.
+          </p>
+        </div>
+
+        <!-- Tap-Friendly Tabs -->
+        <div class="reveal-up grid grid-cols-2 gap-2 p-1.5 rounded-2xl liquid-glass mb-6" role="tablist" aria-label="Ride Schedule Tabs">
+          <button
+            type="button"
+            role="tab"
+            aria-selected="true"
+            data-sched-tab="weekday"
+            class="sched-tab min-h-[48px] rounded-xl bg-white text-void font-mono text-xs font-semibold uppercase tracking-[0.08em] px-3 transition"
+          >
+            Weekday Rides
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-sched-tab="weekend"
+            class="sched-tab min-h-[48px] rounded-xl text-slateMuted hover:text-white font-mono text-xs font-medium uppercase tracking-[0.08em] px-3 transition"
+          >
+            Weekend Rides
+          </button>
+        </div>
+
+        <!-- Panel: Weekday Rides -->
+        <div id="panel-weekday" class="sched-panel reveal-up liquid-glass rounded-3xl p-6 sm:p-8 mb-5 transition-all duration-300">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cyanGlow/15 border border-cyanGlow/35 font-mono text-[10px] tracking-[0.16em] uppercase text-cyanGlow">
+              <i data-lucide="moon" class="w-3.5 h-3.5"></i>
+              Mon – Fri &bull; Habit Builder
+            </span>
+            <span class="font-mono text-[11px] text-slateMuted">EASY NIGHT PACE</span>
+          </div>
+
+          <h3 class="font-display font-bold text-2xl sm:text-3xl text-white mb-2.5">
+            Weekday Rides (Mon–Fri)
+          </h3>
+          <p class="text-sm sm:text-base text-slateMuted font-light leading-relaxed mb-6">
+            Short, consistent night spins designed to build a daily habit and trade screen time for fresh air—at an easy pace with regroup breaks.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="rounded-2xl bg-black/40 border border-white/[0.08] p-4">
+              <span class="font-mono text-[10px] tracking-[0.16em] uppercase text-cyanGlow block mb-1">Time</span>
+              <span class="font-mono text-sm sm:text-base font-semibold text-white">9:00 PM – 11:00 PM max</span>
+            </div>
+            <div class="rounded-2xl bg-black/40 border border-white/[0.08] p-4">
+              <span class="font-mono text-[10px] tracking-[0.16em] uppercase text-cyanGlow block mb-1">Distance</span>
+              <span class="font-mono text-sm sm:text-base font-semibold text-white">5–7 km minimum</span>
+            </div>
+            <div class="rounded-2xl bg-black/40 border border-white/[0.08] p-4">
+              <span class="font-mono text-[10px] tracking-[0.16em] uppercase text-cyanGlow block mb-1">Format</span>
+              <span class="font-mono text-sm sm:text-base font-semibold text-white">Easy Pace + Breaks</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel: Weekend Rides -->
+        <div id="panel-weekend" class="sched-panel hidden liquid-glass rounded-3xl p-6 sm:p-8 mb-5 transition-all duration-300">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-sunset/15 border border-sunset/35 font-mono text-[10px] tracking-[0.16em] uppercase text-sunset">
+              <i data-lucide="utensils" class="w-3.5 h-3.5"></i>
+              Sat &amp; Sun &bull; Longer + Hangouts
+            </span>
+            <span class="font-mono text-[11px] text-slateMuted">SOCIAL NIGHT OUT</span>
+          </div>
+
+          <h3 class="font-display font-bold text-2xl sm:text-3xl text-white mb-2.5">
+            Weekend Rides (Sat &amp; Sun)
+          </h3>
+          <p class="text-sm sm:text-base text-slateMuted font-light leading-relaxed mb-6">
+            Longer evening rides with extra breaks, followed by relaxed night hangouts and dine-outs together across Kalyan–Dombivli.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="rounded-2xl bg-black/40 border border-white/[0.08] p-4">
+              <span class="font-mono text-[10px] tracking-[0.16em] uppercase text-sunset block mb-1">Time</span>
+              <span class="font-mono text-sm sm:text-base font-semibold text-white">7:00 PM – 10:00 PM</span>
+            </div>
+            <div class="rounded-2xl bg-black/40 border border-white/[0.08] p-4">
+              <span class="font-mono text-[10px] tracking-[0.16em] uppercase text-sunset block mb-1">Distance</span>
+              <span class="font-mono text-sm sm:text-base font-semibold text-white">10–15 km</span>
+            </div>
+            <div class="rounded-2xl bg-black/40 border border-white/[0.08] p-4">
+              <span class="font-mono text-[10px] tracking-[0.16em] uppercase text-sunset block mb-1">Social</span>
+              <span class="font-mono text-sm sm:text-base font-semibold text-white">Breaks + Dine-Outs</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Meeting Point Privacy Note -->
+        <div class="reveal-up liquid-glass rounded-2xl p-5 flex items-start gap-3.5 border-cyanGlow/25">
+          <i data-lucide="lock" class="w-5 h-5 text-cyanGlow shrink-0 mt-0.5"></i>
+          <p class="text-xs sm:text-sm text-slateMuted font-light leading-relaxed">
+            <strong class="text-white font-medium">Privacy &amp; Meeting Points:</strong> We do not publish permanent meeting points publicly. Exact meeting points and physically checked routes are shared privately inside the <strong class="text-white font-medium">Pedal Rove WhatsApp Community</strong>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. NIGHT-RIDE READINESS STAGE (INTERACTIVE BIKE HOTSPOTS)
+         ====================================================================== -->
+    <section id="readiness" class="relative py-16 sm:py-24 px-4 sm:px-8 border-t border-white/[0.07]">
+      <div class="max-w-5xl mx-auto">
+        <div class="mb-8 reveal-up">
+          <span class="font-mono text-[11px] tracking-[0.2em] uppercase text-sunset block mb-2.5">
+            Night-Ride Readiness
+          </span>
+          <h2 class="section-title font-display font-bold text-white mb-3">
+            Be Seen. Stay Safe.
+          </h2>
+          <p class="text-sm sm:text-base text-slateMuted font-light">
+            Tap any pulsing hotspot on the bicycle to see why each item matters on night rides.
+          </p>
+        </div>
+
+        <div class="reveal-up liquid-glass rounded-[2rem] p-4 sm:p-7">
+          <div class="relative rounded-2xl overflow-hidden bg-[#0E121B] border border-white/10 aspect-[16/10] mb-5">
+            <img
+              src="https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=1400&q=80"
+              alt="Road/hybrid bicycle showing night-ride safety hotspots"
+              class="w-full h-full object-cover object-center opacity-90"
+              onerror="this.style.display='none'"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#06070A]/80 via-transparent to-[#06070A]/25 pointer-events-none"></div>
+
+            <!-- 4 Pulsing Tap-Friendly Hotspots -->
+            <button type="button" data-hotspot="frontLight" aria-label="Front White Light" style="top: 32%; left: 73%;" class="hotspot-btn active liquid-glass-strong text-white">
+              <span class="w-2.5 h-2.5 rounded-full bg-white"></span>
+            </button>
+            <button type="button" data-hotspot="rearLight" aria-label="Rear Red Light" style="top: 41%; left: 26%;" class="hotspot-btn liquid-glass-strong text-white">
+              <span class="w-2.5 h-2.5 rounded-full bg-white"></span>
+            </button>
+            <button type="button" data-hotspot="brakes" aria-label="Working Brakes" style="top: 37%; left: 62%;" class="hotspot-btn liquid-glass-strong text-white">
+              <span class="w-2.5 h-2.5 rounded-full bg-white"></span>
+            </button>
+            <button type="button" data-hotspot="helmet" aria-label="Helmet and Reflectives" style="top: 22%; left: 46%;" class="hotspot-btn liquid-glass-strong text-white">
+              <span class="w-2.5 h-2.5 rounded-full bg-white"></span>
+            </button>
+          </div>
+
+          <!-- Non-Overlapping Detail Card -->
+          <div class="liquid-glass-strong rounded-2xl p-5 sm:p-6">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span id="hs-tag" class="font-mono text-[10px] tracking-[0.18em] uppercase text-cyanGlow">01 / FRONT VISIBILITY</span>
+              <span id="hs-badge" class="font-mono text-[10px] px-2.5 py-1 rounded-full bg-cyanGlow/15 text-cyanGlow uppercase">Required</span>
+            </div>
+            <h3 id="hs-title" class="font-display font-bold text-xl sm:text-2xl text-white mb-2">Front White Light</h3>
+            <p id="hs-desc" class="text-sm text-slateMuted font-light leading-relaxed mb-5">
+              Lights up speed breakers and uneven patches after dark while ensuring oncoming vehicles spot you clearly from ahead.
+            </p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <button type="button" data-hotspot="frontLight" class="hs-pill min-h-[44px] rounded-xl bg-cyanGlow/20 border border-cyanGlow/45 font-mono text-[11px] text-white px-3 transition">Front Light</button>
+              <button type="button" data-hotspot="rearLight" class="hs-pill min-h-[44px] rounded-xl bg-white/[0.04] border border-white/10 font-mono text-[11px] text-slateMuted px-3 transition">Rear Light</button>
+              <button type="button" data-hotspot="brakes" class="hs-pill min-h-[44px] rounded-xl bg-white/[0.04] border border-white/10 font-mono text-[11px] text-slateMuted px-3 transition">Brakes</button>
+              <button type="button" data-hotspot="helmet" class="hs-pill min-h-[44px] rounded-xl bg-white/[0.04] border border-white/10 font-mono text-[11px] text-slateMuted px-3 transition">Helmet &amp; Gear</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         7. PRE-RIDE SAFETY CHECKLIST (INTERACTIVE TOGGLEABLE LIST)
+         ====================================================================== -->
+    <section id="safety" class="relative py-16 sm:py-24 px-4 sm:px-8 border-t border-white/[0.07]">
+      <div class="max-w-5xl mx-auto">
+        <div class="mb-8 reveal-up">
+          <span class="font-mono text-[11px] tracking-[0.2em] uppercase text-cyanGlow block mb-2.5">
+            Pre-Ride Safety
+          </span>
+          <h2 class="section-title font-display font-bold text-white mb-3">
+            6-Point Safety Checklist.
+          </h2>
+          <p class="text-sm sm:text-base text-slateMuted font-light">
+            Tap each item to confirm you're ready before rolling out at night.
+          </p>
+        </div>
+
+        <div class="reveal-up liquid-glass-strong rounded-3xl p-5 sm:p-8 mb-6">
+          <div class="flex items-center justify-between gap-3 mb-4">
+            <span class="font-mono text-xs uppercase tracking-[0.14em] text-white/90">Completion Status</span>
+            <span id="checklist-count" class="font-mono text-xs font-semibold text-white px-3 py-1.5 rounded-full bg-white/10">
+              0 / 6 Ready
+            </span>
+          </div>
+
+          <div class="h-2.5 rounded-full bg-white/10 overflow-hidden mb-6">
+            <div id="checklist-bar" class="h-full rounded-full bg-gradient-to-r from-cyanGlow to-sunset transition-all duration-300" style="width: 0%;"></div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button type="button" class="check-item min-h-[58px] text-left liquid-glass rounded-2xl px-4 py-3.5 flex items-center gap-3.5 active:scale-[0.99] transition">
+              <span class="check-box w-6 h-6 rounded-lg border border-white/25 flex items-center justify-center shrink-0 transition-colors">
+                <i data-lucide="check" class="w-4 h-4 text-void opacity-0 transition-opacity"></i>
+              </span>
+              <span class="text-sm font-medium text-white">Helmet (properly fitted)</span>
+            </button>
+
+            <button type="button" class="check-item min-h-[58px] text-left liquid-glass rounded-2xl px-4 py-3.5 flex items-center gap-3.5 active:scale-[0.99] transition">
+              <span class="check-box w-6 h-6 rounded-lg border border-white/25 flex items-center justify-center shrink-0 transition-colors">
+                <i data-lucide="check" class="w-4 h-4 text-void opacity-0 transition-opacity"></i>
+              </span>
+              <span class="text-sm font-medium text-white">White front light</span>
+            </button>
+
+            <button type="button" class="check-item min-h-[58px] text-left liquid-glass rounded-2xl px-4 py-3.5 flex items-center gap-3.5 active:scale-[0.99] transition">
+              <span class="check-box w-6 h-6 rounded-lg border border-white/25 flex items-center justify-center shrink-0 transition-colors">
+                <i data-lucide="check" class="w-4 h-4 text-void opacity-0 transition-opacity"></i>
+              </span>
+              <span class="text-sm font-medium text-white">Red rear light</span>
+            </button>
+
+            <button type="button" class="check-item min-h-[58px] text-left liquid-glass rounded-2xl px-4 py-3.5 flex items-center gap-3.5 active:scale-[0.99] transition">
+              <span class="check-box w-6 h-6 rounded-lg border border-white/25 flex items-center justify-center shrink-0 transition-colors">
+                <i data-lucide="check" class="w-4 h-4 text-void opacity-0 transition-opacity"></i>
+              </span>
+              <span class="text-sm font-medium text-white">Reflective gear / clothing</span>
+            </button>
+
+            <button type="button" class="check-item min-h-[58px] text-left liquid-glass rounded-2xl px-4 py-3.5 flex items-center gap-3.5 active:scale-[0.99] transition">
+              <span class="check-box w-6 h-6 rounded-lg border border-white/25 flex items-center justify-center shrink-0 transition-colors">
+                <i data-lucide="check" class="w-4 h-4 text-void opacity-0 transition-opacity"></i>
+              </span>
+              <span class="text-sm font-medium text-white">Working brakes</span>
+            </button>
+
+            <button type="button" class="check-item min-h-[58px] text-left liquid-glass rounded-2xl px-4 py-3.5 flex items-center gap-3.5 active:scale-[0.99] transition">
+              <span class="check-box w-6 h-6 rounded-lg border border-white/25 flex items-center justify-center shrink-0 transition-colors">
+                <i data-lucide="check" class="w-4 h-4 text-void opacity-0 transition-opacity"></i>
+              </span>
+              <span class="text-sm font-medium text-white">Roadworthy bike + water</span>
+            </button>
+          </div>
+
+          <p id="checklist-done" class="hidden mt-5 text-center font-mono text-xs text-emerald-300 bg-emerald-400/10 border border-emerald-400/30 rounded-xl py-3 px-4">
+            6 / 6 Ready — See you on the night ride!
+          </p>
+        </div>
+
+        <!-- Weather, Conduct & Emergency 112 Notes -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="reveal-up liquid-glass rounded-2xl p-5 flex items-start gap-3">
+            <i data-lucide="cloud-rain" class="w-5 h-5 text-cyanGlow shrink-0 mt-0.5"></i>
+            <div class="text-xs text-slateMuted font-light leading-relaxed">
+              <strong class="text-white font-medium block mb-1">Weather Cancellations</strong>
+              Rides are cancelled, postponed, or shortened during heavy rain or poor visibility.
+            </div>
+          </div>
+
+          <div class="reveal-up liquid-glass rounded-2xl p-5 flex items-start gap-3">
+            <i data-lucide="smartphone-off" class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5"></i>
+            <div class="text-xs text-slateMuted font-light leading-relaxed">
+              <strong class="text-white font-medium block mb-1">Stay Alert</strong>
+              No phones and no earphones while riding. Respect traffic rules and pedestrians.
+            </div>
+          </div>
+
+          <div class="reveal-up liquid-glass rounded-2xl p-5 flex items-start gap-3 border-sunset/30">
+            <i data-lucide="phone-call" class="w-5 h-5 text-sunset shrink-0 mt-0.5"></i>
+            <div class="text-xs text-slateMuted font-light leading-relaxed">
+              <strong class="text-white font-medium block mb-1">Emergency: 112</strong>
+              India's emergency number is <strong class="text-white">112</strong>. Stop safely, help without risking others, and notify the ride leader.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         8. 2027 MOVEMENT CAMPAIGN WITH AMBIENT RTL BACKDROP
+         ====================================================================== -->
+    <section id="campaign-2027" class="relative py-20 sm:py-28 px-4 sm:px-8 border-t border-white/[0.07] overflow-hidden">
+      <!-- Subtle Right-to-Left Ambient Backdrop Text -->
+      <div class="marquee-wrap absolute inset-0 flex items-center pointer-events-none opacity-[0.045]" aria-hidden="true">
+        <div class="marquee-track-slow font-display font-extrabold text-[18vw] sm:text-[13vw] uppercase whitespace-nowrap tracking-[0.04em] text-white pr-12">
+          <span>NEW YEAR. NEW ROUTES. BETTER HABITS. &bull; </span>
+          <span>2027: MAKE MOVEMENT A HABIT. &bull; </span>
+          <span>NEW YEAR. NEW ROUTES. BETTER HABITS. &bull; </span>
+          <span>2027: MAKE MOVEMENT A HABIT. &bull; </span>
+        </div>
+      </div>
+
+      <div class="max-w-5xl mx-auto relative z-10">
+        <div class="reveal-up liquid-glass rounded-[2rem] p-7 sm:p-12 lg:p-14 text-center relative overflow-hidden">
+          <div class="absolute -top-20 -left-20 w-56 h-56 bg-cyanGlow/20 rounded-full blur-[85px] pointer-events-none"></div>
+          <div class="absolute -bottom-20 -right-20 w-56 h-56 bg-sunset/20 rounded-full blur-[85px] pointer-events-none"></div>
+
+          <div class="relative z-10 max-w-2xl mx-auto">
+            <span class="inline-block px-3.5 py-1.5 rounded-full bg-white/5 border border-white/15 font-mono text-[10px] tracking-[0.2em] uppercase text-cyanGlow mb-4">
+              The 2027 Campaign
+            </span>
+            <h2 class="section-title font-display font-extrabold text-white mb-4">
+              Make 2027 the year you build a good habit.
+            </h2>
+            <p class="font-mono text-xs sm:text-sm tracking-[0.14em] uppercase text-sunset mb-7">
+              New year. New routes. Better habits.
+            </p>
+            <button
+              type="button"
+              data-open-join
+              class="min-h-[48px] inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-cyanGlow to-sunset text-void font-bold text-xs tracking-[0.12em] uppercase px-7 shadow-[0_12px_30px_-8px_rgba(255,107,43,0.5)] active:scale-[0.98] transition"
+            >
+              <span>Join the Ride</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         9. HOW TO JOIN (2-STEP INSTAGRAM TO WHATSAPP COMMUNITY)
+         ====================================================================== -->
+    <section id="join" class="relative py-16 sm:py-24 px-4 sm:px-8 border-t border-white/[0.07]">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-10 reveal-up">
+          <span class="font-mono text-[11px] tracking-[0.2em] uppercase text-sunset block mb-2.5">
+            How to Join
+          </span>
+          <h2 class="section-title font-display font-bold text-white mb-3">
+            Join in Two Simple Steps.
+          </h2>
+          <p class="text-sm sm:text-base text-slateMuted font-light">
+            No public links or spam. We verify riders personally via Instagram before sharing our private WhatsApp Community.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 mb-8">
+          <div class="reveal-up liquid-glass rounded-3xl p-6 sm:p-7">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-cyanGlow/15 border border-cyanGlow/35 font-mono text-xs font-bold text-cyanGlow mb-4">
+              01
+            </span>
+            <h3 class="font-display font-bold text-lg sm:text-xl text-white mb-2">
+              Message @possiblyshivv on Instagram
+            </h3>
+            <p class="text-sm text-slateMuted font-light leading-relaxed">
+              Send a quick DM to say hi, ask any beginner questions, or let us know you'd like to join a ride.
+            </p>
+          </div>
+
+          <div class="reveal-up liquid-glass rounded-3xl p-6 sm:p-7">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-emerald-400/15 border border-emerald-400/35 font-mono text-xs font-bold text-emerald-400 mb-4">
+              02
+            </span>
+            <h3 class="font-display font-bold text-lg sm:text-xl text-white mb-2">
+              Join the Private WhatsApp Community
+            </h3>
+            <p class="text-sm text-slateMuted font-light leading-relaxed">
+              Once connected, you'll receive an invite to the private Pedal Rove WhatsApp Community where ride announcements and meeting points are shared privately.
+            </p>
+          </div>
+        </div>
+
+        <div class="text-center reveal-up">
+          <button
+            type="button"
+            data-open-join
+            class="w-full sm:w-auto min-h-[52px] inline-flex items-center justify-center gap-2.5 rounded-full bg-white text-void hover:bg-cyanGlow font-bold text-xs sm:text-sm tracking-[0.1em] uppercase px-8 transition"
+          >
+            <i data-lucide="instagram" class="w-4 h-4"></i>
+            <span>Join the Ride</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         10. MINIMAL FOOTER
+         ====================================================================== -->
+    <footer class="relative pt-12 pb-10 px-4 sm:px-8 border-t border-white/[0.08]">
+      <div class="max-w-5xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pb-6 border-b border-white/[0.07]">
+          <div>
+            <span class="font-display font-extrabold tracking-[0.2em] text-base text-white block mb-1">
+              PEDAL ROVE
+            </span>
+            <p class="font-mono text-[11px] text-slateMuted">
+              Move More. Scroll Less. &bull; Ride Together. Grow Together.
+            </p>
+            <p class="font-mono text-[11px] text-slateMuted/80 mt-0.5">
+              Kalyan–Dombivli, Maharashtra, India
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-5 text-xs font-mono uppercase tracking-[0.12em] text-slateMuted">
+            <a href="#vision" class="py-1 hover:text-white transition">Vision</a>
+            <a href="#schedule" class="py-1 hover:text-white transition">Schedule</a>
+            <a href="#safety" class="py-1 hover:text-white transition">Safety</a>
+            <a
+              href="https://www.instagram.com/possiblyshivv?lqvp=MTY0Mm0zN3h0azRyeA=="
+              target="_blank"
+              rel="noopener noreferrer"
+              class="py-1 text-cyanGlow hover:text-sunset transition"
+            >
+              @possiblyshivv
+            </a>
+          </div>
+        </div>
+
+        <p class="pt-5 text-[11px] text-slateMuted/80 leading-relaxed">
+          Pedal Rove is an informal, beginner-friendly social cycling community (no sponsorships, insurance coverage, or official organisational registration claimed). Participation is for adults 18+ (17-year-olds only with written parent/guardian consent). Emergency: <strong class="text-white/90">112</strong>.
+        </p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ========================================================================
+       FLOATING BOTTOM MOBILE CTA BAR (< md)
+       ======================================================================== -->
+  <div class="md:hidden fixed bottom-0 inset-x-0 z-40 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pointer-events-none">
+    <div class="pointer-events-auto max-w-md mx-auto liquid-glass-strong rounded-full p-1.5 pl-4 flex items-center justify-between gap-3 shadow-[0_12px_36px_rgba(0,0,0,0.85)]">
+      <div class="flex flex-col leading-tight">
+        <span class="font-display font-bold text-xs text-white">Pedal Rove</span>
+        <span class="font-mono text-[10px] text-cyanGlow">Kalyan–Dombivli</span>
+      </div>
+      <button
+        type="button"
+        data-open-join
+        class="min-h-[44px] inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-cyanGlow to-sunset text-void font-bold text-xs tracking-[0.08em] uppercase px-5 active:scale-95 transition"
+      >
+        <span>Join the Ride</span>
+        <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       BOTTOM-SHEET / JOIN MODAL
+       ======================================================================== -->
+  <div id="join-modal" class="fixed inset-0 z-[100] hidden items-end sm:items-center justify-center sm:p-6">
+    <div id="modal-backdrop" class="absolute inset-0 bg-black/75 backdrop-blur-md opacity-0 transition-opacity duration-300"></div>
+
+    <div id="modal-panel" class="relative z-10 w-full sm:max-w-md liquid-glass-strong rounded-t-[2rem] sm:rounded-[2rem] p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:p-7 opacity-0 translate-y-8 sm:translate-y-0 sm:scale-95 transition-all duration-300">
+      <div class="sm:hidden w-10 h-1 rounded-full bg-white/20 mx-auto mb-5"></div>
+
+      <div class="flex items-start justify-between gap-4 mb-5">
+        <div>
+          <span class="font-mono text-[10px] tracking-[0.18em] uppercase text-cyanGlow block mb-1">
+            Pedal Rove &bull; Kalyan–Dombivli
+          </span>
+          <h3 class="font-display font-bold text-2xl text-white">Join the Ride</h3>
+        </div>
+        <button
+          id="close-modal-btn"
+          type="button"
+          aria-label="Close join modal"
+          class="w-11 h-11 rounded-full bg-white/5 border border-white/15 flex items-center justify-center text-slateMuted hover:text-white transition"
+        >
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="space-y-3 mb-4">
+        <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-4 flex items-start gap-3">
+          <span class="font-mono text-xs font-bold text-cyanGlow mt-0.5">01</span>
+          <p class="text-xs sm:text-sm text-slateMuted leading-relaxed">
+            <strong class="text-white font-medium">DM @possiblyshivv on Instagram</strong> to introduce yourself and ask any questions.
+          </p>
+        </div>
+        <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-4 flex items-start gap-3">
+          <span class="font-mono text-xs font-bold text-emerald-400 mt-0.5">02</span>
+          <p class="text-xs sm:text-sm text-slateMuted leading-relaxed">
+            <strong class="text-white font-medium">Get invited to our private WhatsApp Community</strong> for ride announcements and private meeting points.
+          </p>
+        </div>
+      </div>
+
+      <!-- Copyable Handle Row -->
+      <div class="rounded-xl bg-black/45 border border-white/10 px-3.5 py-2.5 flex items-center justify-between gap-3 mb-4">
+        <span class="font-mono text-xs text-white">@possiblyshivv</span>
+        <button
+          id="copy-handle-btn"
+          type="button"
+          class="font-mono text-[11px] uppercase tracking-[0.1em] px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-cyanGlow transition"
+        >
+          Copy Handle
+        </button>
+      </div>
+
+      <p class="text-[11px] font-mono text-slateMuted bg-black/40 border border-white/[0.08] rounded-xl p-3.5 mb-5 leading-relaxed">
+        Participation: Adults 18+ (17-year-olds only with written parent/guardian consent). Helmet, front/rear lights, and working brakes are required.
+      </p>
+
+      <a
+        href="https://www.instagram.com/possiblyshivv?lqvp=MTY0Mm0zN3h0azRyeA=="
+        target="_blank"
+        rel="noopener noreferrer"
+        class="w-full min-h-[52px] inline-flex items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-cyanGlow to-sunset text-void font-bold text-xs tracking-[0.1em] uppercase px-6 shadow-[0_12px_30px_-8px_rgba(0,229,255,0.55)] active:scale-[0.98] transition"
+      >
+        <i data-lucide="instagram" class="w-4 h-4"></i>
+        <span>Open Instagram Profile</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       SCRIPTS: LENIS + GSAP + DUAL-LAYER REVEAL + INTERACTIONS
+       ======================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isTouchDevice = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+
+      /* ----------------------------------------------------------------------
+         1. LENIS SMOOTH SCROLL (SYNCED WITH GSAP SCROLLTRIGGER)
+         ---------------------------------------------------------------------- */
+      let lenis = null;
+      if (window.Lenis && !prefersReducedMotion) {
+        lenis = new Lenis({
+          duration: 1.15,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          smoothWheel: true,
+        });
+
+        if (window.gsap && window.ScrollTrigger) {
+          gsap.registerPlugin(ScrollTrigger);
+          lenis.on('scroll', ScrollTrigger.update);
+          gsap.ticker.add((time) => {
+            lenis.raf(time * 1000);
+          });
+          gsap.ticker.lagSmoothing(0);
+        } else {
+          function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+          }
+          requestAnimationFrame(raf);
+        }
+      } else if (window.gsap && window.ScrollTrigger) {
+        gsap.registerPlugin(ScrollTrigger);
+      }
+
+      /* ----------------------------------------------------------------------
+         2. NAVBAR SCROLL STATE & MOBILE DRAWER
+         ---------------------------------------------------------------------- */
+      const mainNav = document.getElementById('main-nav');
+      window.addEventListener('scroll', () => {
+        mainNav.classList.toggle('scrolled', window.scrollY > 24);
+      }, { passive: true });
+
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileDrawer = document.getElementById('mobile-drawer');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+      let drawerOpen = false;
+
+      function setDrawer(open) {
+        drawerOpen = open;
+        menuBtn.setAttribute('aria-expanded', String(open));
+        iconOpen.classList.toggle('hidden', open);
+        iconClose.classList.toggle('hidden', !open);
+
+        if (open) {
+          mobileDrawer.classList.remove('hidden');
+          requestAnimationFrame(() => {
+            mobileDrawer.classList.remove('opacity-0', '-translate-y-2');
+          });
+        } else {
+          mobileDrawer.classList.add('opacity-0', '-translate-y-2');
+          setTimeout(() => mobileDrawer.classList.add('hidden'), 260);
+        }
+      }
+
+      menuBtn.addEventListener('click', () => setDrawer(!drawerOpen));
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => setDrawer(false));
+      });
+
+      /* ----------------------------------------------------------------------
+         3. GSAP REVEALS & HERO PARALLAX
+         ---------------------------------------------------------------------- */
+      if (window.gsap && window.ScrollTrigger && !prefersReducedMotion) {
+        gsap.from('.hero-reveal', {
+          y: 22,
+          opacity: 0,
+          duration: 0.78,
+          stagger: 0.1,
+          ease: 'power3.out',
+          clearProps: 'transform'
+        });
+
+        gsap.to('#hero-parallax-img', {
+          yPercent: 14,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '#hero',
+            start: 'top top',
+            end: 'bottom top',
+            scrub: true
+          }
+        });
+
+        gsap.utils.toArray('.reveal-up').forEach((el) => {
+          gsap.from(el, {
+            y: 26,
+            opacity: 0,
+            duration: 0.7,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 88%',
+              once: true
+            }
+          });
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         4. DUAL-LAYER FOUNDER'S VISION REVEAL (LERP CURSOR + SCROLL/TOUCH)
+         ---------------------------------------------------------------------- */
+      const revealCard = document.getElementById('founder-reveal-card');
+      if (revealCard && !prefersReducedMotion) {
+        let targetX = 72;
+        let targetY = 48;
+        let currentX = 72;
+        let currentY = 48;
+        let userPointerActive = false;
+
+        function animateSpotlight() {
+          currentX += (targetX - currentX) * 0.1;
+          currentY += (targetY - currentY) * 0.1;
+          revealCard.style.setProperty('--rx', `${currentX.toFixed(2)}%`);
+          revealCard.style.setProperty('--ry', `${currentY.toFixed(2)}%`);
+          requestAnimationFrame(animateSpotlight);
+        }
+        requestAnimationFrame(animateSpotlight);
+
+        // Desktop cursor tracking with inertia
+        revealCard.addEventListener('pointermove', (e) => {
+          const rect = revealCard.getBoundingClientRect();
+          targetX = ((e.clientX - rect.left) / rect.width) * 100;
+          targetY = ((e.clientY - rect.top) / rect.height) * 100;
+          userPointerActive = true;
+        });
+
+        revealCard.addEventListener('pointerleave', () => {
+          userPointerActive = false;
+        });
+
+        // Mobile touch drag steering
+        revealCard.addEventListener('touchmove', (e) => {
+          if (!e.touches || !e.touches[0]) return;
+          const rect = revealCard.getBoundingClientRect();
+          targetX = Math.max(0, Math.min(100, ((e.touches[0].clientX - rect.left) / rect.width) * 100));
+          targetY = Math.max(0, Math.min(100, ((e.touches[0].clientY - rect.top) / rect.height) * 100));
+          userPointerActive = true;
+        }, { passive: true });
+
+        // Scroll-linked headlight sweep when not actively dragging (great for mobile & initial view)
+        if (window.ScrollTrigger) {
+          ScrollTrigger.create({
+            trigger: revealCard,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: true,
+            onUpdate: (self) => {
+              if (!userPointerActive || isTouchDevice) {
+                const p = self.progress;
+                targetX = 18 + p * 68;
+                targetY = 62 - Math.sin(p * Math.PI) * 24;
+              }
+            }
+          });
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         5. TAP-FRIENDLY RIDE SCHEDULE TABS
+         ---------------------------------------------------------------------- */
+      const schedTabs = document.querySelectorAll('[data-sched-tab]');
+      const panelWeekday = document.getElementById('panel-weekday');
+      const panelWeekend = document.getElementById('panel-weekend');
+
+      schedTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const target = tab.dataset.schedTab;
+
+          schedTabs.forEach((t) => {
+            const active = t === tab;
+            t.setAttribute('aria-selected', String(active));
+            t.classList.toggle('bg-white', active);
+            t.classList.toggle('text-void', active);
+            t.classList.toggle('font-semibold', active);
+            t.classList.toggle('text-slateMuted', !active);
+          });
+
+          panelWeekday.classList.toggle('hidden', target !== 'weekday');
+          panelWeekend.classList.toggle('hidden', target !== 'weekend');
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         6. NIGHT-RIDE READINESS HOTSPOTS
+         ---------------------------------------------------------------------- */
+      const hotspotInfo = {
+        frontLight: {
+          tag: '01 / FRONT VISIBILITY',
+          badge: 'Required',
+          title: 'Front White Light',
+          desc: 'Lights up speed breakers and uneven patches after dark while ensuring oncoming vehicles spot you clearly from ahead.'
+        },
+        rearLight: {
+          tag: '02 / REAR VISIBILITY',
+          badge: 'Required',
+          title: 'Rear Red Light',
+          desc: 'Alerts approaching cars and two-wheelers behind the group early so everyone has safe passing distance.'
+        },
+        brakes: {
+          tag: '03 / CONTROL',
+          badge: 'Must Check',
+          title: 'Working Brakes',
+          desc: 'Check both front and rear brakes before rollout for smooth stops at intersections and during group regroups.'
+        },
+        helmet: {
+          tag: '04 / PROTECTION',
+          badge: 'Required',
+          title: 'Helmet & Reflectives',
+          desc: 'A properly fitted helmet combined with reflective gear or bright clothing keeps you protected and visible.'
+        }
+      };
+
+      const hsTag = document.getElementById('hs-tag');
+      const hsBadge = document.getElementById('hs-badge');
+      const hsTitle = document.getElementById('hs-title');
+      const hsDesc = document.getElementById('hs-desc');
+
+      function selectHotspot(key) {
+        const data = hotspotInfo[key];
+        if (!data) return;
+
+        hsTag.textContent = data.tag;
+        hsBadge.textContent = data.badge;
+        hsTitle.textContent = data.title;
+        hsDesc.textContent = data.desc;
+
+        document.querySelectorAll('.hotspot-btn').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.hotspot === key);
+        });
+
+        document.querySelectorAll('.hs-pill').forEach((pill) => {
+          const active = pill.dataset.hotspot === key;
+          pill.classList.toggle('bg-cyanGlow/20', active);
+          pill.classList.toggle('border-cyanGlow/45', active);
+          pill.classList.toggle('text-white', active);
+          pill.classList.toggle('bg-white/[0.04]', !active);
+          pill.classList.toggle('border-white/10', !active);
+          pill.classList.toggle('text-slateMuted', !active);
+        });
+      }
+
+      document.querySelectorAll('[data-hotspot]').forEach((el) => {
+        el.addEventListener('click', () => selectHotspot(el.dataset.hotspot));
+      });
+
+      /* ----------------------------------------------------------------------
+         7. INTERACTIVE PRE-RIDE SAFETY CHECKLIST
+         ---------------------------------------------------------------------- */
+      const checkItems = document.querySelectorAll('.check-item');
+      const checklistCount = document.getElementById('checklist-count');
+      const checklistBar = document.getElementById('checklist-bar');
+      const checklistDone = document.getElementById('checklist-done');
+
+      checkItems.forEach((item) => {
+        item.addEventListener('click', () => {
+          const isChecked = item.classList.toggle('checked');
+          const box = item.querySelector('.check-box');
+          const icon = item.querySelector('svg');
+
+          item.classList.toggle('border-cyanGlow/50', isChecked);
+          item.classList.toggle('bg-cyanGlow/10', isChecked);
+          box.classList.toggle('bg-cyanGlow', isChecked);
+          box.classList.toggle('border-cyanGlow', isChecked);
+          if (icon) icon.classList.toggle('opacity-0', !isChecked);
+
+          const total = checkItems.length;
+          const done = document.querySelectorAll('.check-item.checked').length;
+          checklistCount.textContent = `${done} / ${total} Ready`;
+          checklistBar.style.width = `${(done / total) * 100}%`;
+          checklistDone.classList.toggle('hidden', done !== total);
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         8. JOIN MODAL & COPY HANDLE (IFRAME-SAFE execCommand)
+         ---------------------------------------------------------------------- */
+      const joinModal = document.getElementById('join-modal');
+      const modalBackdrop = document.getElementById('modal-backdrop');
+      const modalPanel = document.getElementById('modal-panel');
+      const closeModalBtn = document.getElementById('close-modal-btn');
+      const copyHandleBtn = document.getElementById('copy-handle-btn');
+
+      function openModal() {
+        setDrawer(false);
+        if (lenis) lenis.stop();
+        joinModal.classList.remove('hidden');
+        joinModal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+        requestAnimationFrame(() => {
+          modalBackdrop.classList.remove('opacity-0');
+          modalPanel.classList.remove('opacity-0', 'translate-y-8', 'sm:scale-95');
+        });
+      }
+
+      function closeModal() {
+        modalBackdrop.classList.add('opacity-0');
+        modalPanel.classList.add('opacity-0', 'translate-y-8', 'sm:scale-95');
+        document.body.style.overflow = '';
+        if (lenis) lenis.start();
+        setTimeout(() => {
+          joinModal.classList.add('hidden');
+          joinModal.classList.remove('flex');
+        }, 280);
+      }
+
+      document.querySelectorAll('[data-open-join]').forEach((btn) => {
+        btn.addEventListener('click', openModal);
+      });
+      closeModalBtn.addEventListener('click', closeModal);
+      modalBackdrop.addEventListener('click', closeModal);
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !joinModal.classList.contains('hidden')) {
+          closeModal();
+        }
+      });
+
+      copyHandleBtn.addEventListener('click', () => {
+        const tempInput = document.createElement('input');
+        tempInput.value = '@possiblyshivv';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+
+        const prev = copyHandleBtn.textContent;
+        copyHandleBtn.textContent = 'Copied!';
+        setTimeout(() => {
+          copyHandleBtn.textContent = prev;
+        }, 1600);
+      });
+    });
+  </script>
+</body>
+</html>
