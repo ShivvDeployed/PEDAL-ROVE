@@ -388,19 +388,20 @@
     .reveal-stage {
       --rx: 72%;
       --ry: 48%;
-      --rr: 190px;
+      --rr: 320px; /* was 190px — much wider spotlight */
       position: relative;
       overflow: hidden;
       background-color: #06070A;
       touch-action: pan-y;
     }
 
-    /* Base ghost bike silhouette peeking faintly underneath */
+    /* Base ghost bike silhouette peeking more clearly underneath */
     .reveal-ghost-img {
-      filter: grayscale(100%) contrast(125%) brightness(0.16);
-      opacity: 0.45;
+      filter: grayscale(100%) contrast(120%) brightness(0.42);
+      opacity: 0.72;
       pointer-events: none;
     }
+
 
     /* Masked vivid premium bicycle revealed inside the spotlight */
     .reveal-active-layer {
@@ -775,7 +776,7 @@
             </h2>
 
             <blockquote class="text-base sm:text-xl text-white/95 font-light leading-relaxed mb-5">
-              “We started Pedal Rove in Kalyan–Dombivli with a simple idea: spend less time scrolling and more time showing up. You don't need an expensive bike or pro fitness—just a helmet, working brakes, and the willingness to start.”
+              “I started Pedal Rove in Kalyan–Dombivli with a simple idea: spend less time scrolling and more time showing up. You don't need an expensive bike or pro fitness—just a helmet, working brakes, and the willingness to start.”
             </blockquote>
 
             <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyanGlow/10 border border-cyanGlow/30 font-mono text-xs text-cyanGlow mb-5">
