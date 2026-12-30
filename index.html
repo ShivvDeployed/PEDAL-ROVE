@@ -863,112 +863,116 @@
       </div>
     </section>
 
-    <!-- ======================================================================
-         7. PRE-RIDE SAFETY CHECKLIST (INTERACTIVE TOGGLEABLE LIST)
+
+     <!-- ======================================================================
+         7. PRE-RIDE SAFETY CHECKLIST (COMPACT & CREATIVE)
          ====================================================================== -->
-    <section id="safety" class="relative py-16 sm:py-24 px-4 sm:px-8 border-t border-white/[0.07]">
+    <section id="safety" class="relative py-14 sm:py-20 px-4 sm:px-8 border-t border-white/[0.07]">
       <div class="max-w-5xl mx-auto">
-        <div class="mb-8 reveal-up">
-          <span class="font-mono text-[11px] tracking-[0.2em] uppercase text-cyanGlow block mb-2.5">
-            Pre-Ride Safety
+        <div class="mb-6 reveal-up flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <span class="font-mono text-[11px] tracking-[0.2em] uppercase text-cyanGlow block mb-1.5">
+              Pre-Flight Check
+            </span>
+            <h2 class="section-title font-display font-bold text-white">
+              Tap. Check. Roll.
+            </h2>
+          </div>
+          <span id="checklist-count" class="self-start sm:self-auto font-mono text-xs font-semibold text-white px-3.5 py-1.5 rounded-full bg-white/10 border border-white/10">
+            0 / 6 Ready
           </span>
-          <h2 class="section-title font-display font-bold text-white mb-3">
-            6-Point Safety Checklist.
-          </h2>
-          <p class="text-sm sm:text-base text-slateMuted font-light">
-            Tap each item to confirm you're ready before rolling out at night.
-          </p>
         </div>
 
-        <div class="reveal-up liquid-glass-strong rounded-3xl p-5 sm:p-8 mb-6">
-          <div class="flex items-center justify-between gap-3 mb-4">
-            <span class="font-mono text-xs uppercase tracking-[0.14em] text-white/90">Completion Status</span>
-            <span id="checklist-count" class="font-mono text-xs font-semibold text-white px-3 py-1.5 rounded-full bg-white/10">
-              0 / 6 Ready
-            </span>
-          </div>
-
-          <div class="h-2.5 rounded-full bg-white/10 overflow-hidden mb-6">
+        <div class="reveal-up liquid-glass-strong rounded-3xl p-4 sm:p-6 mb-4">
+          <div class="h-1.5 rounded-full bg-white/10 overflow-hidden mb-5">
             <div id="checklist-bar" class="h-full rounded-full bg-gradient-to-r from-cyanGlow to-sunset transition-all duration-300" style="width: 0%;"></div>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <button type="button" class="check-item min-h-[58px] text-left liquid-glass rounded-2xl px-4 py-3.5 flex items-center gap-3.5 active:scale-[0.99] transition">
-              <span class="check-box w-6 h-6 rounded-lg border border-white/25 flex items-center justify-center shrink-0 transition-colors">
-                <i data-lucide="check" class="w-4 h-4 text-void opacity-0 transition-opacity"></i>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3">
+            <button type="button" class="check-item min-h-[60px] text-left liquid-glass rounded-2xl px-3.5 py-3 flex items-center gap-3 active:scale-[0.98] transition">
+              <span class="check-box w-5 h-5 rounded-md border border-white/25 flex items-center justify-center shrink-0 transition-colors">
+                <i data-lucide="check" class="w-3.5 h-3.5 text-void opacity-0 transition-opacity"></i>
               </span>
-              <span class="text-sm font-medium text-white">Helmet (properly fitted)</span>
+              <span class="leading-tight">
+                <strong class="block text-sm font-semibold text-white">Lid Locked</strong>
+                <span class="text-[11px] text-slateMuted">Helmet fitted</span>
+              </span>
             </button>
 
-            <button type="button" class="check-item min-h-[58px] text-left liquid-glass rounded-2xl px-4 py-3.5 flex items-center gap-3.5 active:scale-[0.99] transition">
-              <span class="check-box w-6 h-6 rounded-lg border border-white/25 flex items-center justify-center shrink-0 transition-colors">
-                <i data-lucide="check" class="w-4 h-4 text-void opacity-0 transition-opacity"></i>
+            <button type="button" class="check-item min-h-[60px] text-left liquid-glass rounded-2xl px-3.5 py-3 flex items-center gap-3 active:scale-[0.98] transition">
+              <span class="check-box w-5 h-5 rounded-md border border-white/25 flex items-center justify-center shrink-0 transition-colors">
+                <i data-lucide="check" class="w-3.5 h-3.5 text-void opacity-0 transition-opacity"></i>
               </span>
-              <span class="text-sm font-medium text-white">White front light</span>
+              <span class="leading-tight">
+                <strong class="block text-sm font-semibold text-white">Beam On</strong>
+                <span class="text-[11px] text-slateMuted">Front white light</span>
+              </span>
             </button>
 
-            <button type="button" class="check-item min-h-[58px] text-left liquid-glass rounded-2xl px-4 py-3.5 flex items-center gap-3.5 active:scale-[0.99] transition">
-              <span class="check-box w-6 h-6 rounded-lg border border-white/25 flex items-center justify-center shrink-0 transition-colors">
-                <i data-lucide="check" class="w-4 h-4 text-void opacity-0 transition-opacity"></i>
+            <button type="button" class="check-item min-h-[60px] text-left liquid-glass rounded-2xl px-3.5 py-3 flex items-center gap-3 active:scale-[0.98] transition">
+              <span class="check-box w-5 h-5 rounded-md border border-white/25 flex items-center justify-center shrink-0 transition-colors">
+                <i data-lucide="check" class="w-3.5 h-3.5 text-void opacity-0 transition-opacity"></i>
               </span>
-              <span class="text-sm font-medium text-white">Red rear light</span>
+              <span class="leading-tight">
+                <strong class="block text-sm font-semibold text-white">Tail Lit</strong>
+                <span class="text-[11px] text-slateMuted">Rear red light</span>
+              </span>
             </button>
 
-            <button type="button" class="check-item min-h-[58px] text-left liquid-glass rounded-2xl px-4 py-3.5 flex items-center gap-3.5 active:scale-[0.99] transition">
-              <span class="check-box w-6 h-6 rounded-lg border border-white/25 flex items-center justify-center shrink-0 transition-colors">
-                <i data-lucide="check" class="w-4 h-4 text-void opacity-0 transition-opacity"></i>
+            <button type="button" class="check-item min-h-[60px] text-left liquid-glass rounded-2xl px-3.5 py-3 flex items-center gap-3 active:scale-[0.98] transition">
+              <span class="check-box w-5 h-5 rounded-md border border-white/25 flex items-center justify-center shrink-0 transition-colors">
+                <i data-lucide="check" class="w-3.5 h-3.5 text-void opacity-0 transition-opacity"></i>
               </span>
-              <span class="text-sm font-medium text-white">Reflective gear / clothing</span>
+              <span class="leading-tight">
+                <strong class="block text-sm font-semibold text-white">Stay Seen</strong>
+                <span class="text-[11px] text-slateMuted">Reflective gear</span>
+              </span>
             </button>
 
-            <button type="button" class="check-item min-h-[58px] text-left liquid-glass rounded-2xl px-4 py-3.5 flex items-center gap-3.5 active:scale-[0.99] transition">
-              <span class="check-box w-6 h-6 rounded-lg border border-white/25 flex items-center justify-center shrink-0 transition-colors">
-                <i data-lucide="check" class="w-4 h-4 text-void opacity-0 transition-opacity"></i>
+            <button type="button" class="check-item min-h-[60px] text-left liquid-glass rounded-2xl px-3.5 py-3 flex items-center gap-3 active:scale-[0.98] transition">
+              <span class="check-box w-5 h-5 rounded-md border border-white/25 flex items-center justify-center shrink-0 transition-colors">
+                <i data-lucide="check" class="w-3.5 h-3.5 text-void opacity-0 transition-opacity"></i>
               </span>
-              <span class="text-sm font-medium text-white">Working brakes</span>
+              <span class="leading-tight">
+                <strong class="block text-sm font-semibold text-white">Bite Tight</strong>
+                <span class="text-[11px] text-slateMuted">Working brakes</span>
+              </span>
             </button>
 
-            <button type="button" class="check-item min-h-[58px] text-left liquid-glass rounded-2xl px-4 py-3.5 flex items-center gap-3.5 active:scale-[0.99] transition">
-              <span class="check-box w-6 h-6 rounded-lg border border-white/25 flex items-center justify-center shrink-0 transition-colors">
-                <i data-lucide="check" class="w-4 h-4 text-void opacity-0 transition-opacity"></i>
+            <button type="button" class="check-item min-h-[60px] text-left liquid-glass rounded-2xl px-3.5 py-3 flex items-center gap-3 active:scale-[0.98] transition">
+              <span class="check-box w-5 h-5 rounded-md border border-white/25 flex items-center justify-center shrink-0 transition-colors">
+                <i data-lucide="check" class="w-3.5 h-3.5 text-void opacity-0 transition-opacity"></i>
               </span>
-              <span class="text-sm font-medium text-white">Roadworthy bike + water</span>
+              <span class="leading-tight">
+                <strong class="block text-sm font-semibold text-white">Roll Ready</strong>
+                <span class="text-[11px] text-slateMuted">Bike + water</span>
+              </span>
             </button>
           </div>
 
-          <p id="checklist-done" class="hidden mt-5 text-center font-mono text-xs text-emerald-300 bg-emerald-400/10 border border-emerald-400/30 rounded-xl py-3 px-4">
-            6 / 6 Ready — See you on the night ride!
+          <p id="checklist-done" class="hidden mt-4 text-center font-mono text-xs text-emerald-300 bg-emerald-400/10 border border-emerald-400/30 rounded-xl py-2.5 px-4">
+            6 / 6 Locked In — Wheels up, see you on the night ride!
           </p>
         </div>
 
-        <!-- Weather, Conduct & Emergency 112 Notes -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div class="reveal-up liquid-glass rounded-2xl p-5 flex items-start gap-3">
-            <i data-lucide="cloud-rain" class="w-5 h-5 text-cyanGlow shrink-0 mt-0.5"></i>
-            <div class="text-xs text-slateMuted font-light leading-relaxed">
-              <strong class="text-white font-medium block mb-1">Weather Cancellations</strong>
-              Rides are cancelled, postponed, or shortened during heavy rain or poor visibility.
-            </div>
-          </div>
-
-          <div class="reveal-up liquid-glass rounded-2xl p-5 flex items-start gap-3">
-            <i data-lucide="smartphone-off" class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5"></i>
-            <div class="text-xs text-slateMuted font-light leading-relaxed">
-              <strong class="text-white font-medium block mb-1">Stay Alert</strong>
-              No phones and no earphones while riding. Respect traffic rules and pedestrians.
-            </div>
-          </div>
-
-          <div class="reveal-up liquid-glass rounded-2xl p-5 flex items-start gap-3 border-sunset/30">
-            <i data-lucide="phone-call" class="w-5 h-5 text-sunset shrink-0 mt-0.5"></i>
-            <div class="text-xs text-slateMuted font-light leading-relaxed">
-              <strong class="text-white font-medium block mb-1">Emergency: 112</strong>
-              India's emergency number is <strong class="text-white">112</strong>. Stop safely, help without risking others, and notify the ride leader.
-            </div>
-          </div>
+        <!-- Compact Quick-Rules Strip -->
+        <div class="reveal-up flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 font-mono text-[11px] text-slateMuted">
+          <span class="liquid-glass rounded-full px-3.5 py-2 inline-flex items-center gap-2">
+            <i data-lucide="cloud-rain" class="w-3.5 h-3.5 text-cyanGlow"></i>
+            Heavy rain = ride paused
+          </span>
+          <span class="liquid-glass rounded-full px-3.5 py-2 inline-flex items-center gap-2">
+            <i data-lucide="smartphone-off" class="w-3.5 h-3.5 text-emerald-400"></i>
+            No phones or earphones
+          </span>
+          <span class="liquid-glass rounded-full px-3.5 py-2 inline-flex items-center gap-2 border-sunset/30 text-white">
+            <i data-lucide="phone-call" class="w-3.5 h-3.5 text-sunset"></i>
+            Emergency: 112
+          </span>
         </div>
       </div>
     </section>
+
 
     <!-- ======================================================================
          8. 2027 MOVEMENT CAMPAIGN WITH AMBIENT RTL BACKDROP
